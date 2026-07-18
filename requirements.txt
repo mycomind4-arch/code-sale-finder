@@ -1,0 +1,7 @@
+streamlit>=1.30
+rapidfuzz>=3.0
+playwright>=1.40
+crawl4ai>=0.3
+ocrmypdf>=16.0
+Pillow>=10.0
+pandas>=2.0
