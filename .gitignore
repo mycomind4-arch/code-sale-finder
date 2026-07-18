@@ -6,3 +6,6 @@ data/*.db-shm
 .venv/
 venv/
 .env
+data/auction_pdfs/*.pdf
+data/codesale_export.csv
+data/codesale.db
