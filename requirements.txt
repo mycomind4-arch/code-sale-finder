@@ -5,3 +5,5 @@ crawl4ai>=0.3
 ocrmypdf>=16.0
 Pillow>=10.0
 pandas>=2.0
+pdfplumber>=0.10
+requests>=2.28
