@@ -91,6 +91,7 @@ def cmd_classify(args):
     """Run classification on all properties."""
     from database import init_db, get_connection
     from classifier import classify_all, CLASSIFICATION_LABELS
+    from csv_safety import safe_csv_cell
     from collections import Counter
 
     db = init_db()
@@ -181,10 +182,13 @@ def cmd_export(args):
             confidence = cls.get("confidence_score", "")
             evidence = cls.get("evidence_summary", "")
             writer.writerow([
-                row["apn"], row["address"] or "", row["city"] or "", row["current_owner"] or "",
-                classification, confidence, evidence,
-                row["case_numbers"] or "", row["first_case_date"] or "",
-                row["first_transfer_date"] or "", row["transfer_types"] or ""
+                safe_csv_cell(value)
+                for value in [
+                    row["apn"], row["address"] or "", row["city"] or "", row["current_owner"] or "",
+                    classification, confidence, evidence,
+                    row["case_numbers"] or "", row["first_case_date"] or "",
+                    row["first_transfer_date"] or "", row["transfer_types"] or ""
+                ]
             ])
 
     print(f"Exported {len(rows)} records to {output}")
