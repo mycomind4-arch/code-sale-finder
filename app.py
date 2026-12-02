@@ -20,6 +20,7 @@ from datetime import datetime
 from database import init_db, get_connection, DEFAULT_DB_PATH, get_property_timeline, get_evidence_for_property
 from classifier import classify_all, CLASSIFICATION_LABELS, classify_property
 from matcher import run_all_matching
+from csv_safety import safe_csv_cell
 
 # ── Page config ──────────────────────────────────────────────────────────────
 
@@ -311,7 +312,10 @@ elif screen == "Export":
                 "transfer_date", "transfer_type", "classification_label", "reasoning",
             ]
             available_cols = [c for c in display_cols if c in df.columns]
-            csv_data = df[available_cols].to_csv(index=False)
+            csv_export = df[available_cols].copy()
+            for column in csv_export.columns:
+                csv_export[column] = csv_export[column].map(safe_csv_cell)
+            csv_data = csv_export.to_csv(index=False)
             st.download_button(
                 "⬇️ Download CSV",
                 data=csv_data,
