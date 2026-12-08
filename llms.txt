@@ -1,0 +1,26 @@
+# LLM guidance — code-sale-finder
+
+## Purpose and current boundaries
+Humboldt property code-enforcement and later ownership-transfer research prototype. Python, SQLite, Streamlit, Playwright, pdfplumber, OCRmyPDF, RapidFuzz. Read README.md for manual/PRA inputs and recorder/tax-sale sources. Classify observed sequence without inferring causation: distinguish confirmed government taking, tax sale, possible pressured sale, and ownership change with cause unknown. Never make unsupported allegations.
+
+## Read first
+- `README.md`, then any linked product, architecture, security, privacy, and deployment documents.
+- Inspect package manifests, source entry points, migrations, tests, and CI before changing code.
+- Treat README claims as orientation, not proof that a feature currently works.
+
+## Required working method
+1. Identify the smallest user-facing workflow and trace it end to end.
+2. Reuse existing infrastructure and established project patterns; avoid speculative services and unnecessary dependencies.
+3. Keep source evidence, user data, and derived inferences distinguishable.
+4. Validate input, authorization, retention, and error paths at the relevant trust boundaries.
+5. Run the narrow relevant tests first, then documented full checks and production build when feasible.
+6. Summarize changed files and exact test outcomes; state unverified behavior plainly.
+
+## Safety and integrity
+- Do not fabricate data, sources, records, integrations, compliance, or production readiness.
+- Keep secrets out of source control; use documented environment variables and safe examples.
+- Preserve data provenance, tenant boundaries, exportability, and auditability.
+- Human review is required before consequential legal, financial, public-sector, or external actions.
+
+## Instruction precedence
+Follow project-specific `AGENTS.md`, architecture decisions, security policies, and code contracts. This file supplements rather than replaces them. If docs and code disagree, report the discrepancy and verify before proceeding.
