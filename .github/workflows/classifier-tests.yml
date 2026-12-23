@@ -1,0 +1,34 @@
+name: Classifier tests
+
+on:
+  push:
+    paths:
+      - "classifier.py"
+      - "tests/**"
+      - ".github/workflows/classifier-tests.yml"
+  pull_request:
+    paths:
+      - "classifier.py"
+      - "tests/**"
+      - ".github/workflows/classifier-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: classifier-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  classifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run standard-library classifier tests
+        run: python -m unittest discover -s tests -v
