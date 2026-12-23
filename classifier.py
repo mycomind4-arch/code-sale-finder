@@ -124,24 +124,9 @@ def classify_property(property_id: int, conn) -> dict:
 
     # ── Classification logic ──
 
-    # 1. Confirmed government taking:
-    #    notice + lien/judgment + government sale + resulting deed
-    if transfer_type in GOVERNMENT_SALE_TYPES and has_lien:
-        return {
-            "classification": "confirmed_government_taking",
-            "first_notice_date": first_notice_date,
-            "transfer_date": transfer_date,
-            "transfer_type": transfer_type,
-            "has_lien": True,
-            "has_government_sale": True,
-            "reasoning": (
-                "Code-enforcement notice → lien recorded → government sale "
-                f"({transfer_type}) → deed transferred. Full chain documented."
-            ),
-        }
-
-    # 2. Tax sale after code enforcement:
-    #    property sold by Tax Collector after enforcement began
+    # 1. Tax sale after code enforcement:
+    #    Keep tax deeds in their own category even when a prior lien exists.
+    #    A lien's presence does not change the recorded transfer instrument.
     if transfer_type == "tax_deed":
         return {
             "classification": "tax_sale_after_code_enforcement",
@@ -153,6 +138,21 @@ def classify_property(property_id: int, conn) -> dict:
             "reasoning": (
                 "Property sold by Tax Collector after code-enforcement notice. "
                 "Sequence confirmed; causation not necessarily established."
+            ),
+        }
+
+    # 2. Other government-sale deed types with a prior lien.
+    if transfer_type in GOVERNMENT_SALE_TYPES and has_lien:
+        return {
+            "classification": "confirmed_government_taking",
+            "first_notice_date": first_notice_date,
+            "transfer_date": transfer_date,
+            "transfer_type": transfer_type,
+            "has_lien": True,
+            "has_government_sale": True,
+            "reasoning": (
+                "Code-enforcement notice → lien recorded → government sale "
+                f"({transfer_type}) → deed transferred. Full chain documented."
             ),
         }
 
